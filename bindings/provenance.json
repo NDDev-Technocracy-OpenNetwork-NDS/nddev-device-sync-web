@@ -3,8 +3,8 @@
   "kind": "generated-rust-wasm-source-inputs",
   "repository": "NDDev-Technocracy-OpenNetwork-NDS/nddev-device-sync-web",
   "repository_id": 1415869300,
-  "source_commit": "33d7a843cc537ddb10503caa260b8c8a85716f45",
-  "workflow_run_id": 42565012070,
-  "artifact_id": 13651322372,
-  "archive_sha256": "68e11b161d08ba68cdacfc41397300df092b81e1fc8d218a241d440950862324"
+  "source_commit": "1604ca47f136832e1f785b0889786cc8a897e322",
+  "workflow_run_id": 47820922053,
+  "artifact_id": 16061121028,
+  "archive_sha256": "456c17ebe64716f6d5ea870645cf203d7606dc1c9602479ba6d555de71c784ce"
 }
