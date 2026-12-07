@@ -620,6 +620,11 @@ export interface InitOutput {
     readonly record_client_lifecycle: (a: any) => [number, number, number];
     readonly shutdown_telemetry: () => any;
     readonly supports_clipboard: () => number;
+    readonly rust_sqlite_wasm_host_fill_entropy: (a: number, b: number) => number;
+    readonly rust_sqlite_wasm_host_localtime: (a: bigint, b: number) => number;
+    readonly rust_sqlite_wasm_host_epoch_timestamp_in_ms: (a: number) => number;
+    readonly rust_sqlite_wasm_host_sleep: (a: bigint, b: number) => void;
+    readonly rust_sqlite_wasm_host_random: (a: number, b: number) => number;
     readonly rust_sqlite_wasm_abort: () => void;
     readonly rust_sqlite_wasm_assert_fail: (a: number, b: number, c: number, d: number) => void;
     readonly rust_sqlite_wasm_calloc: (a: number, b: number) => number;
@@ -631,19 +636,19 @@ export interface InitOutput {
     readonly sqlite3_os_end: () => number;
     readonly sqlite3_os_init: () => number;
     readonly ring_core_0_17_14__bn_mul_mont: (a: number, b: number, c: number, d: number, e: number, f: number) => void;
-    readonly wasm_bindgen_3fe5eb340a9a16dc___convert__closures_____invoke___alloc_42d2b33bd937efdb___string__String__core_37ee0ce0c4cd57d5___result__Result_alloc_42d2b33bd937efdb___string__String__wasm_bindgen_3fe5eb340a9a16dc___JsValue___true_: (a: number, b: number, c: number, d: number) => [number, number, number, number];
-    readonly wasm_bindgen_3fe5eb340a9a16dc___convert__closures_____invoke___js_sys_1005db6f334d89e1___Function_fn_wasm_bindgen_3fe5eb340a9a16dc___JsValue_____wasm_bindgen_3fe5eb340a9a16dc___sys__Undefined___js_sys_1005db6f334d89e1___Function_fn_wasm_bindgen_3fe5eb340a9a16dc___JsValue_____wasm_bindgen_3fe5eb340a9a16dc___sys__Undefined_______true_: (a: number, b: number, c: any, d: any) => void;
-    readonly wasm_bindgen_3fe5eb340a9a16dc___convert__closures_____invoke___wasm_bindgen_3fe5eb340a9a16dc___JsValue__core_37ee0ce0c4cd57d5___result__Result_____wasm_bindgen_3fe5eb340a9a16dc___JsError___true_: (a: number, b: number, c: any) => [number, number];
-    readonly wasm_bindgen_3fe5eb340a9a16dc___convert__closures_____invoke___bool__true_: (a: number, b: number) => number;
-    readonly wasm_bindgen_3fe5eb340a9a16dc___convert__closures_____invoke_______true_: (a: number, b: number) => void;
+    readonly wasm_bindgen_e3ebc833839042e6___convert__closures_____invoke___alloc_e55a19737d9c830c___string__String__core_6a51abefd5362b2___result__Result_alloc_e55a19737d9c830c___string__String__wasm_bindgen_e3ebc833839042e6___JsValue___true_: (a: number, b: number, c: number, d: number) => [number, number, number, number];
+    readonly wasm_bindgen_e3ebc833839042e6___convert__closures_____invoke___js_sys_2561daa7dbd2f02e___Function_fn_wasm_bindgen_e3ebc833839042e6___JsValue_____wasm_bindgen_e3ebc833839042e6___sys__Undefined___js_sys_2561daa7dbd2f02e___Function_fn_wasm_bindgen_e3ebc833839042e6___JsValue_____wasm_bindgen_e3ebc833839042e6___sys__Undefined_______true_: (a: number, b: number, c: any, d: any) => void;
+    readonly wasm_bindgen_e3ebc833839042e6___convert__closures_____invoke___wasm_bindgen_e3ebc833839042e6___JsValue__core_6a51abefd5362b2___result__Result_____wasm_bindgen_e3ebc833839042e6___JsError___true_: (a: number, b: number, c: any) => [number, number];
+    readonly wasm_bindgen_e3ebc833839042e6___convert__closures_____invoke___bool__true_: (a: number, b: number) => number;
+    readonly wasm_bindgen_e3ebc833839042e6___convert__closures_____invoke_______true_: (a: number, b: number) => void;
     readonly __wbindgen_malloc: (a: number, b: number) => number;
     readonly __wbindgen_realloc: (a: number, b: number, c: number, d: number) => number;
+    readonly __wbindgen_free: (a: number, b: number, c: number) => void;
     readonly __wbindgen_exn_store: (a: number) => void;
     readonly __externref_table_alloc: () => number;
     readonly __wbindgen_externrefs: WebAssembly.Table;
     readonly __wbindgen_destroy_closure: (a: number, b: number) => void;
     readonly __externref_drop_slice: (a: number, b: number) => void;
-    readonly __wbindgen_free: (a: number, b: number, c: number) => void;
     readonly __externref_table_dealloc: (a: number) => void;
     readonly __wbindgen_start: () => void;
 }

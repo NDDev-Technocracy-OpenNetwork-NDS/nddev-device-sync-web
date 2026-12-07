@@ -65,14 +65,14 @@ function checkout(repository: string, commit: string, override?: string, prepare
   }
   return path;
 }
-export function sources(options: { prepare?: boolean } = {}): {
+export function sources(options: { prepare?: boolean; sharedCommit?: string | undefined } = {}): {
   shared: string;
   design: string;
   designCommit: string;
 } {
   const shared = checkout(
     inputs.shared.repository,
-    inputs.shared.commit,
+    options.sharedCommit ?? inputs.shared.commit,
     process.env.NDS_SHARED_SOURCE,
     options.prepare ?? true,
   );

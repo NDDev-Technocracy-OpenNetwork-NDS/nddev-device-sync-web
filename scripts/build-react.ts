@@ -14,15 +14,24 @@ const assemblyDirty = Boolean(run("git", ["status", "--porcelain"]));
 if (assemblyDirty && (!development || bindingsOnly))
   throw new Error("Production assembly and generated-source producers must be committed");
 const source = assemblyDirty ? "unknown" : run("git", ["rev-parse", "HEAD"]);
-const { shared, designCommit } = sources();
+const candidateShared = bindingsOnly
+  ? process.env.NDS_BINDINGS_SHARED_COMMIT || undefined
+  : undefined;
+const candidateRust = bindingsOnly ? process.env.NDS_BINDINGS_RUST_CHANNEL || undefined : undefined;
+const { shared, designCommit } = sources({ sharedCommit: candidateShared });
 if (!bindingsOnly) {
   run("bun", ["run", "check:worker"]);
   run("bun", ["run", "scripts/generate-presentation.ts"]);
 }
-const bindingInput = bindingInputs(shared, development);
+const bindingInput = bindingInputs(shared, development, {
+  sharedCommit: candidateShared,
+  rustChannel: candidateRust,
+});
 const rust = resolve(shared, "packages/nds_native/rust");
 const prepare = resolve(shared, "packages/nds_native/tool/prepare_native.py");
-const environment: Record<string, string> = { NDS_SOURCE_COMMIT: assembly.shared.commit };
+const environment: Record<string, string> = {
+  NDS_SOURCE_COMMIT: bindingInput.shared_source_commit,
+};
 const cargo = (args: string[]) =>
   run(
     "python3",
