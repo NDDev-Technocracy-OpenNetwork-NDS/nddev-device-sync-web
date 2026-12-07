@@ -4,10 +4,10 @@
   "inputs": {
     "schema_version": 1,
     "shared_repository": "NDDev-Technocracy-OpenNetwork-NDS/nddev-device-sync-desktop",
-    "shared_source_commit": "5150a5cd52aa28a1ef76eb7dcd0a28723652094c",
-    "assembly_lock_sha256": "15d03b7da960e914ee62423dc207ed27cfd500a2a081957c9e16a8448cb964b8",
+    "shared_source_commit": "ec7ac984c9c19f5b08b9902acca7db0a8cf740e3",
+    "assembly_lock_sha256": "5c80fce1368eca35cc4758b74f010677905aaf7f7de5fc7153e11ef9765c1d5d",
     "rust_toolchain_sha256": "6b3263cf29880c02816d44387bcfa463107ca99a0276e150685b9c1bbbdf0441",
-    "rust_lock_sha256": "e93f6de0d278b255c787d92453386cedc4f2cf33a27fbc43c33fc694ee1514ec",
+    "rust_lock_sha256": "0bf0a77eccf8fa185169bc4a2e7c6149102d156eb87d2e95bafa095b2b9b5442",
     "rust_channel": "1.100.1",
     "wasm_bindgen": "0.2.130",
     "rust_target": "wasm32-unknown-unknown",
@@ -21,7 +21,7 @@
   "declaration_sha256": "a1b60032a1dbb7836bbc001a6474dccca0cc3f6899e07202216a1de1e7bcb3d4",
   "declaration_bytes": 25962,
   "compiler_rust": "rustc 1.100.1 (20ddd0171 2026-11-25)",
-  "producer_source_commit": "1604ca47f136832e1f785b0889786cc8a897e322",
+  "producer_source_commit": "45f36058c9e80225b388901ba098b36bec0f03a9",
   "producer_repository": "NDDev-Technocracy-OpenNetwork-NDS/nddev-device-sync-web",
-  "producer_run_id": "47820922053"
+  "producer_run_id": "47825550893"
 }
