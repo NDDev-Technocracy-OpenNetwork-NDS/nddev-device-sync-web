@@ -16,14 +16,14 @@ jobs:
   quality:
     permissions:
       contents: read
-    uses: NDDev-Technocracy-OpenNetwork/nddev-ci/.github/workflows/check.yml@ce059f3ab4818c06a3edbfe1082eca7846cf5c17 # v0.6.183
+    uses: NDDev-Technocracy-OpenNetwork/nddev-ci/.github/workflows/check.yml@142ce870e362e0330cdd2f431e016c46faf8b76e # v0.6.200
     with:
       timeout-minutes: 45
       setup: true
       node-version: '26.13.1'
       python-version: '3.15.2'
       bun-version: '1.4.5'
-      rust-version: '1.99.1'
+      rust-version: '1.100.1'
       rust-components: rustfmt,clippy
       rust-targets: wasm32-unknown-unknown
       tool-assets: .github/native-tools.json
