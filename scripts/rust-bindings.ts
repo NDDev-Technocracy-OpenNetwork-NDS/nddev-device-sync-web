@@ -46,8 +46,20 @@ function bytes(path: string): Buffer {
   return readFileSync(path);
 }
 
-export function bindingInputs(shared: string, development: boolean) {
-  const toolchainBytes = bytes(join(root, "rust-toolchain.toml"));
+export function bindingInputs(
+  shared: string,
+  development: boolean,
+  candidate: { sharedCommit?: string | undefined; rustChannel?: string | undefined } = {},
+) {
+  let toolchainBytes = bytes(join(root, "rust-toolchain.toml"));
+  if (candidate.rustChannel) {
+    if (!/^\d+\.\d+\.\d+$/.test(candidate.rustChannel))
+      throw new Error("Invalid candidate Rust toolchain channel");
+    const updated = toolchainBytes
+      .toString("utf8")
+      .replace(/^channel = "\d+\.\d+\.\d+"$/m, `channel = "${candidate.rustChannel}"`);
+    toolchainBytes = Buffer.from(updated, "utf8");
+  }
   const toolchain: unknown = Bun.TOML.parse(toolchainBytes.toString("utf8"));
   if (
     !object(toolchain) ||
@@ -56,6 +68,18 @@ export function bindingInputs(shared: string, development: boolean) {
     !/^\d+\.\d+\.\d+$/.test(toolchain.toolchain.channel)
   )
     throw new Error("Bindings require the exact selected Rust toolchain");
+  let assemblyBytes = bytes(join(root, "assembly.lock.json"));
+  let sharedCommit = assembly.shared.commit;
+  if (candidate.sharedCommit) {
+    if (!/^[a-f0-9]{40}$/.test(candidate.sharedCommit))
+      throw new Error("Invalid candidate shared source commit");
+    sharedCommit = candidate.sharedCommit;
+    assemblyBytes = Buffer.from(
+      `${JSON.stringify({ shared: { repository: assembly.shared.repository, commit: sharedCommit } }, null, 2)}
+`,
+      "utf8",
+    );
+  }
   const lockBytes = bytes(join(shared, "packages/nds_native/rust/Cargo.lock"));
   const lock: unknown = Bun.TOML.parse(lockBytes.toString("utf8"));
   if (!object(lock) || !Array.isArray(lock.package)) throw new Error("Invalid Rust lock input");
@@ -66,8 +90,8 @@ export function bindingInputs(shared: string, development: boolean) {
   return {
     schema_version: 1,
     shared_repository: assembly.shared.repository,
-    shared_source_commit: assembly.shared.commit,
-    assembly_lock_sha256: sha256(bytes(join(root, "assembly.lock.json"))),
+    shared_source_commit: sharedCommit,
+    assembly_lock_sha256: sha256(assemblyBytes),
     rust_toolchain_sha256: sha256(toolchainBytes),
     rust_lock_sha256: sha256(lockBytes),
     rust_channel: toolchain.toolchain.channel,

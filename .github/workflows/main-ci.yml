@@ -9,6 +9,14 @@ on:
         description: Generate both actual Rust/WASM declaration profiles for source preparation
         type: boolean
         default: false
+      shared_commit:
+        description: Optional pinned desktop source commit for bindings generation
+        type: string
+        default: ''
+      rust_channel:
+        description: Optional Rust toolchain channel for bindings generation
+        type: string
+        default: ''
 
 permissions: {}
 
@@ -54,9 +62,19 @@ jobs:
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
         with:
           bun-version-file: package.json
-      - run: rustup toolchain install 1.99.1 --profile minimal --target wasm32-unknown-unknown
+      - name: Install selected Rust toolchain
+        env:
+          BINDINGS_MODE: ${{ inputs.bindings }}
+          CANDIDATE_RUST_CHANNEL: ${{ inputs.rust_channel }}
+        run: |
+          channel="1.99.1"
+          if [ "$BINDINGS_MODE" = "true" ] && [ -n "$CANDIDATE_RUST_CHANNEL" ]; then
+            [[ "$CANDIDATE_RUST_CHANNEL" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 1
+            channel="$CANDIDATE_RUST_CHANNEL"
+          fi
+          rustup toolchain install "$channel" --profile minimal --target wasm32-unknown-unknown
       - name: Prepare the exact native tool assets
-        uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/release-assets@ce059f3ab4818c06a3edbfe1082eca7846cf5c17 # v0.6.183
+        uses: NDDev-Technocracy-OpenNetwork/nddev-ci/actions/release-assets@50635c46b9d4ac654582ce7fcd0d622da47a0040 # v0.6.210
         with:
           manifest: .github/native-tools.json
           directory: ${{ runner.temp }}/web-native-tools
@@ -68,9 +86,15 @@ jobs:
         if: ${{ !inputs.bindings }}
       - name: Generate actual production WASM declarations
         if: ${{ inputs.bindings }}
+        env:
+          NDS_BINDINGS_SHARED_COMMIT: ${{ inputs.shared_commit }}
+          NDS_BINDINGS_RUST_CHANNEL: ${{ inputs.rust_channel }}
         run: bun run build --bindings-only
       - name: Generate actual development WASM declarations
         if: ${{ inputs.bindings }}
+        env:
+          NDS_BINDINGS_SHARED_COMMIT: ${{ inputs.shared_commit }}
+          NDS_BINDINGS_RUST_CHANNEL: ${{ inputs.rust_channel }}
         run: bun run build --bindings-only --development-http
       - name: Retain generated source inputs
         if: ${{ inputs.bindings }}
